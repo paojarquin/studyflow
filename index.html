@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="StudyFlow — a beautiful, focused place for your assignments, calendar and study sessions.">
+  <title>StudyFlow — Make space for progress</title>
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body data-theme="violet" data-mode="light">
+  <div class="orb orb-one" aria-hidden="true"></div><div class="orb orb-two" aria-hidden="true"></div>
+  <div id="appShell" class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="8" y="10" width="24" height="23" rx="5" fill="white" fill-opacity=".96"/><path d="M14 17h12M14 23h9" stroke="#7254E9" stroke-width="2.3" stroke-linecap="round"/><path d="m29 4 1.6 4.4L35 10l-4.4 1.6L29 16l-1.6-4.4L23 10l4.4-1.6L29 4Z" fill="#F8C9FF"/></svg></div><div><strong>studyflow<span class="brand-dot">.</span></strong><small>A BETTER WAY TO STUDY</small></div></div>
+      <p class="nav-overline">YOUR SPACE</p>
+      <nav class="nav-items" aria-label="Workspace views">
+        <button class="nav-item active" type="button" data-view="home"><span data-icon="home"></span>Overview</button>
+        <button class="nav-item" type="button" data-view="tasks"><span data-icon="check-square"></span>Assignments<span id="navPending" class="nav-badge">0</span></button>
+        <button class="nav-item" type="button" data-view="planner"><span data-icon="calendar"></span>Weekly planner</button>
+        <button class="nav-item" type="button" data-view="focus"><span data-icon="timer"></span>Focus space</button>
+        <button class="nav-item" type="button" data-view="insights"><span data-icon="chart"></span>Insights</button>
+      </nav>
+      <p class="nav-overline second">PREFERENCES</p>
+      <nav class="nav-items"><button class="nav-item" type="button" data-view="settings"><span data-icon="settings"></span>Personalize</button></nav>
+      <div class="side-filler"></div>
+      <div class="side-note"><span class="side-note-glow">✦</span><span class="side-note-heading">One thing at a time.</span><p>Big things happen through small, consistent steps.</p></div>
+      <div class="side-person"><span class="avatar" id="sidebarAvatar">S</span><div><strong id="sidebarName">Student</strong><small>My study space</small></div><span class="online-dot"></span></div>
+    </aside>
+    <div class="content-column">
+      <header class="topbar">
+        <div class="top-title"><button class="mobile-nav" type="button" data-action="menu" aria-label="Open navigation"><span data-icon="menu"></span></button><div class="breadcrumbs">MY WORKSPACE <span> / </span> <b id="breadcrumb">Overview</b></div></div>
+        <div class="top-controls"><span id="todayLabel" class="date-label"></span><button class="button button-primary header-create" type="button" data-action="new"><span data-icon="plus"></span>New assignment</button></div>
+      </header>
+      <main id="page" class="page" tabindex="-1"><div class="loading">Opening your study space…</div></main>
+      <footer class="footer"><span>Made for the days you're becoming your best.</span><span id="storageLabel">Opening workspace…</span></footer>
+    </div>
+  </div>
+  <div id="taskOverlay" class="overlay" hidden><div class="veil" data-action="close-task"></div><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="taskDialogTitle"><header class="dialog-head"><div><span class="eyebrow">MY ASSIGNMENTS</span><h2 id="taskDialogTitle">Create assignment</h2><p>Give your task a home. You'll thank yourself later.</p></div><button class="icon-button" type="button" data-action="close-task" aria-label="Close assignment form"><span data-icon="x"></span></button></header><form id="taskForm"><input type="hidden" id="editId"><label class="field"><span>Assignment name <em>*</em></span><input id="fieldTitle" required maxlength="120" placeholder="e.g. Finish my Python project" autocomplete="off"></label><div class="form-grid"><label class="field"><span>Course</span><select id="fieldCourseChoice"><option value="__custom__">Other / one-time class…</option><option value="__none__">Personal / no class</option></select><span class="course-custom" id="courseCustomWrap"><input id="fieldCourse" maxlength="60" placeholder="e.g. CS 111"><label class="inline-check"><input type="checkbox" id="fieldSaveCourse"> Save for future assignments</label></span></label><label class="field"><span>Due date <em>*</em></span><input id="fieldDate" type="date" required></label></div><label class="field"><span>Priority</span><select id="fieldPriority"><option value="High">High — needs my attention</option><option value="Medium" selected>Medium — plan ahead</option><option value="Low">Low — when I have time</option></select></label><div class="form-grid"><label class="field"><span>Assignment type</span><select id="fieldType"><option>Homework</option><option>Project</option><option>Exam</option><option>Reading</option><option>Essay</option><option selected>Other</option></select></label><div class="field"><span>Estimated time</span><div class="estimated-inputs"><label for="fieldEstimateHours"><span>Hours</span><input type="number" id="fieldEstimateHours" min="0" max="500" step="1" value="0" inputmode="numeric"></label><label for="fieldEstimateMinutes"><span>Minutes</span><input type="number" id="fieldEstimateMinutes" min="0" max="59" step="1" value="0" inputmode="numeric"></label></div></div></div><section class="form-panel"><div class="section-label-row"><strong>Mini checklist</strong><small id="subtaskSummary">Optional steps</small></div><div id="draftSubtasks" class="mini-checklist"></div><div class="subtask-input-row"><input id="subtaskInput" maxlength="160" placeholder="Add a small step…"><button class="button button-light button-sm" type="button" data-action="add-subtask">+ Add</button></div><p class="field-hint">Checklist progress calculates automatically. Finishing all steps won't complete the main assignment.</p></section><label class="field" id="manualProgressWrap"><span>Manual progress: <strong id="manualProgressValue">0%</strong></span><input type="range" min="0" max="100" step="5" id="fieldProgress" value="0"></label><label class="field"><span>Notes <small>(optional)</small></span><textarea id="fieldNotes" maxlength="2000" rows="3" placeholder="Anything you want to remember…"></textarea></label><div class="dialog-actions"><button class="button button-light" type="button" data-action="close-task">Cancel</button><button class="button button-primary" type="submit"><span data-icon="check"></span><span id="submitText">Save assignment</span></button></div></form></section></div>
+  <div id="deleteOverlay" class="overlay" hidden><div class="veil" data-action="cancel-delete"></div><section class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="deleteHeading"><div class="confirm-symbol"><span data-icon="trash"></span></div><h2 id="deleteHeading">Delete this assignment?</h2><p id="deleteDescription">This can't be undone.</p><div class="dialog-actions"><button class="button button-light" type="button" data-action="cancel-delete">Keep it</button><button class="button button-danger" type="button" data-action="confirm-delete">Delete</button></div></section></div>
+  <div id="classesOverlay" class="overlay" hidden><div class="veil" data-action="close-classes"></div><section class="dialog classes-dialog" role="dialog" aria-modal="true" aria-labelledby="classesTitle"><header class="dialog-head"><div><span class="eyebrow">SEMESTER ORGANIZATION</span><h2 id="classesTitle">My classes</h2><p>Save, archive or delete classes. Deleting a class keeps its assignments under General.</p></div><button class="icon-button" type="button" data-action="close-classes" aria-label="Close classes">×</button></header><form id="classForm" class="class-add"><input id="newClassName" maxlength="60" required placeholder="e.g. CS 111"><button class="button button-primary button-sm" type="submit">Add class</button></form><div id="classesList"></div></section></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
